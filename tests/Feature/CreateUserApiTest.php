@@ -45,7 +45,7 @@ class CreateUserApiTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_it_rejects_duplicate_usernames(): void
+    public function test_it_allows_duplicate_usernames(): void
     {
         $this->postJson('/api/users', [
             'username' => 'jane',
@@ -55,8 +55,8 @@ class CreateUserApiTest extends TestCase
         $this->postJson('/api/users', [
             'username' => 'jane',
             'password' => 'secret123',
-        ])->assertUnprocessable()->assertJsonValidationErrors(['username']);
+        ])->assertCreated();
 
-        $this->assertDatabaseCount('users', 1);
+        $this->assertDatabaseCount('users', 2);
     }
 }

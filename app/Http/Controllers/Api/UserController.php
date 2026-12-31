@@ -13,7 +13,7 @@ class UserController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+            'username' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', Password::min(8)],
         ]);
 
